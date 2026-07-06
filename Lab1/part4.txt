@@ -1,0 +1,9 @@
+the answer for part a is going to be adventure() & create_player()
+the answer for part b is going to be on line 71
+the answer for part c is going to be on line 20
+the answer for part d is going to be adventure
+the answer for part e is that it basically waits for the user to enter an answer, and then stores that answer as a string.
+the answer for part f is "A unique specialty I do not recognize! Intriguing..."
+the answer for part g is The curly braces {} are placeholders. They are used with .format() to insert
+                        the values of health and mana into the printed statements.
+the answer for part h is that changing the return from 1 to 0 would end the loop
