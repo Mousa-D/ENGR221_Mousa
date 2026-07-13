@@ -1,0 +1,5 @@
+a. We access values from the Preferences file by using Preferences followed by a dot and the variable name.
+b. self.board is a two-dimensional list.
+c. Each element of self.board is a Cell object.
+d. We access a cell by using its row and column indexes.
+e. We change the type of a cell by calling one of its methods, such as become_player(), become_empty(), become_food(), or become_enemy()

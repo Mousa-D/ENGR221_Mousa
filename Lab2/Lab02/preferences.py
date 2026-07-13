@@ -78,11 +78,11 @@ class Preferences:
                             'images')
 
     # Image to display as the player
-    PLAYER_IMAGE = os.path.join(IMG_DIR, "penguin.png")
+    PLAYER_IMAGE = os.path.join(IMG_DIR, "new player.jpg")
     # Image to display as food
-    FOOD_IMAGE = os.path.join(IMG_DIR, "fish.png")
+    FOOD_IMAGE = os.path.join(IMG_DIR, "new fish.png")
     # Image to display as an enemy
-    ENEMY_IMAGE = os.path.join(IMG_DIR, 'seal.png')
+    ENEMY_IMAGE = os.path.join(IMG_DIR, 'images.jpg')
 
 
     #######################
