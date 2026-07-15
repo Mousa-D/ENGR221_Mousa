@@ -1,0 +1,173 @@
+a. A new array is created by the create_new_array() method. It uses a list
+comprehension and random.randint() to fill the array with random numbers
+between 0 and Preferences.MAX_VAL.
+
+b. The new array is created whenever the restart() method is called. In
+controller.py, restart() is called when the user presses i, s, or b to
+choose a sorting algorithm, or presses r to restart the current algorithm.
+
+c. The yield keyword pauses selection_sort() at a specific step and sends
+the two index values back to the program. The next time the algorithm is
+called, it continues from where it stopped instead of starting over.
+
+d. selection_sort() is a generator that performs the sorting process one
+step at a time. get_next_step() uses next(self.alg_method) to continue the
+sorting algorithm until it reaches the next yield statement. The yielded
+values are then stored in outer_idx and inner_idx.
+
+e. The draw() method receives the array, outer_idx, and inner_idx. The
+array contains the values currently being sorted. outer_idx and inner_idx
+tell the display which two positions should be highlighted.
+The array is updated inside the sorting algorithm when values are swapped.
+outer_idx and inner_idx are updated inside get_next_step() when it receives
+the next two values from a yield statement. After these values are updated,
+controller.py calls draw() again so the screen displays the current step.
+
+
+
+
+PART 2: Analyze Selection Sort
+
+a. Selection sort repeatedly searches the unsorted part of the list for
+the smallest item. It then swaps that item into the next correct position.
+It is called selection sort because it selects the smallest remaining item
+during each pass through the list.
+
+b. The time complexity of selection sort is O(n^2). We can tell because
+the code contains a loop inside another loop. The outer loop goes through
+the list, and the inner loop searches through the remaining items. This
+causes approximately n times n comparisons.
+
+c. The space complexity of selection sort is O(1). The algorithm sorts
+the original array directly and does not create another array that grows
+with the input size. It only uses a few variables such as i, j, min_idx,
+and n.
+
+
+PART 3: Analyze and Implement Insertion Sort
+
+a. Insertion sort builds a sorted section on the left side of the list.
+For each new item, it compares the item with the values before it and moves
+it left until it reaches the correct position. It is called insertion sort
+because each item is inserted into its correct position in the sorted
+section.
+
+b. The worst-case time complexity of insertion sort is O(n^2). We can tell
+because there is a while loop inside a for loop. In the worst case, such as
+when the list is in reverse order, each item may need to move through most
+of the list. The best-case runtime is O(n) when the list is already sorted.
+
+c. The space complexity of insertion sort is O(1). It modifies the original
+array directly and only uses a few variables, such as i and j. It does not
+create another list that grows with the input.
+
+
+PART 4: Analyze and Implement Bubble Sort
+section 1
+
+a. Bubble sort repeatedly compares two neighboring items and swaps them if
+they are in the wrong order. After each pass through the list, the largest
+remaining value moves toward the end of the list. It is called bubble sort
+because the larger values gradually “bubble” to the end.
+
+b. The time complexity of bubble sort is O(n^2). We can tell because the
+pseudocode contains one loop inside another loop. The outer loop makes
+multiple passes, while the inner loop compares the neighboring values during
+each pass.
+
+c. The space complexity of bubble sort is O(1). It changes the original
+array directly and only uses a few variables, such as i and j. It does not
+create another list that grows with the input size.
+
+section 2
+[8, 1, 4, 2]
+[1, 8, 4, 2]
+[1, 4, 8, 2]
+[1, 4, 2, 8]
+[1, 4, 2, 8]
+[1, 2, 4, 8]
+[1, 2, 4, 8]
+
+section 3
+The inner loop uses n - 1 - i because, after every outer-loop pass,
+the largest unsorted value has already moved to its correct position at
+the end of the list. Therefore, the algorithm does not need to compare
+that position again.
+
+If -i were not included, bubble sort would still correctly sort the list,
+but it would repeat unnecessary comparisons on values that are already in
+their final positions. This would make the algorithm less efficient.
+
+section 4
+4a. I used ChatGPT.
+
+4b. My prompt was:
+
+"Write a Python bubble_sort(self) method that sorts self.array in place
+from smallest to largest. Do not use Python's built-in sort() function.
+Use nested loops and include yield statements so that the algorithm can
+be displayed one step at a time."
+
+4c. The tool provided the following general code:
+
+def bubble_sort(self):
+    n = len(self.array)
+
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            yield j, j + 1
+
+            if self.array[j] > self.array[j + 1]:
+                self.array[j], self.array[j + 1] = (
+                    self.array[j + 1],
+                    self.array[j]
+                )
+
+                yield j, j + 1
+
+4d. Yes, the function runs in place. It directly changes self.array and
+does not create or return a new list.
+
+4e. The AI version and the pseudocode both use an outer loop and an inner
+loop. Both compare neighboring values and swap them when the left value is
+larger. They also both use n - 1 - i to avoid rechecking the sorted end of
+the list. The Python version uses len(self.array), Python tuple swapping,
+and yield statements for the visual display.
+
+4f. If I wrote the function myself, I might use shorter comments and one
+yield statement during each inner-loop iteration. The main sorting logic
+would still be mostly the same because it closely follows the pseudocode.
+
+
+PART 5: Compare the Algorithms
+
+a. Selection sort runtimes:
+
+100 items: 0.0008270740509033203 seconds
+1,000 items: 0.06480097770690918 seconds
+10,000 items: 5.761254072189331 seconds
+
+b. Insertion sort runtimes:
+
+100 items: 0.0007481575012207031 seconds
+1,000 items: 0.0898592472076416 seconds
+10,000 items: 9.336082220077515 seconds
+
+c. Bubble sort runtimes:
+
+100 items: 0.001138925552368164 seconds
+1,000 items: 0.12575602531433105 seconds
+10,000 items: 12.71906590461731 seconds
+
+d. All three algorithms have a time complexity of O(n^2), but this does
+not mean that they take exactly the same amount of time. Big O describes
+how the runtime grows as the list becomes larger, rather than the exact
+runtime in seconds.
+
+The results show that selection sort was the fastest for the larger lists,
+while bubble sort was the slowest. This is because the algorithms perform
+different numbers of comparisons, swaps, and other operations even though
+they have the same Big O complexity. The results also show that increasing
+the list size greatly increases the runtime. When the input increased from
+1,000 to 10,000 items, the runtime increased by about one hundred times,
+which is consistent with O(n^2) growth.
