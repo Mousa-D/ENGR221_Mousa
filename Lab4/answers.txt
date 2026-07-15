@@ -1,0 +1,32 @@
+
+a. The player’s location is represented by a list called body. Each item in the list is a Cell object. The player’s head 
+is the first cell in the list at body[0], and the player initially starts in the top-left cell of the board at row 0, column 0.
+
+b. The get_player() method returns the head of the player’s body, which is body[0]. The get_tail() method returns
+ the last part of the body, which is body[-1].
+
+c. The movement modes are GOING_NORTH, GOING_SOUTH, GOING_EAST, GOING_WEST, and AI_MODE. The four direction modes move the player
+ one cell in that direction during each turn. AI_MODE allows the program to automatically choose the player’s next movement using
+  either breadth-first search or depth-first search.
+
+d. get_next_cell() checks the player’s current movement mode and returns the neighboring cell in that direction.
+ For example, GOING_NORTH returns the cell above the player. If the player would move outside the board, it returns None.
+  get_next_cell_ai() is not fully implemented yet. It resets the cells, creates a Stack for DFS or a Queue for BFS,
+   but currently returns a random valid neighboring cell.
+
+PART 2: STACKS AND QUEUES
+
+a. When adding an item to a stack, it should be added to the end.
+
+b. When removing an item from a stack, the item at the end should be removed.
+
+c. When adding an item to a queue, it should be added to the end.
+
+d. When removing an item from a queue, the item at the beginning should be removed.
+
+
+PART 3: COMPARE BFS AND DFS
+
+a. When AI mode runs with DFS, the player may take a long and indirect path toward a duckling. It may look like the player is moving away from the nearest food or exploring one area of the board before reaching food. This happens because DFS uses a stack and follows one path as deeply as possible before going back and trying another path. DFS stops when it finds food, but the path it finds is not necessarily the shortest one.
+
+b. BFS will find a shorter path to the food. BFS uses a queue and checks the cells closest to the player first, moving outward one level at a time. Because every move between cells has the same distance, the first path BFS finds to food is a shortest path. DFS does not guarantee the shortest path because it explores one path deeply before checking other possible paths.
