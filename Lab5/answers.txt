@@ -1,0 +1,27 @@
+a. Both functions first initialize the turtle. Then, they use a loop that runs three times.Each time through the loop,
+the program draws one Koch curve and turns the turtle left 120 degrees. After three curves, the full snowflake is completed.
+
+b. Each initial call to draw_curve_recursive() or draw_curve_stack() draws one side of the snowflake.
+
+c. get_time_and_mem() records the starting time using time.perf_counter(). It then runs the given method while measuring its
+memory usage. After the method finishes, it records the ending time and subtracts the starting time from the ending time
+to calculate the total running time.
+
+
+PART 4: Comparing the Recursive and Non-Recursive Methods
+
+a. The recursive method used 193.5 MB of memory and took 2.46956 seconds.
+The non-recursive stack method used 57.046875 MB of memory and took
+2.18264 seconds.
+
+b. These results make sense because the recursive method repeatedly calls
+itself. Python must keep information about every active function call in
+the call stack, including the current length, depth, and where the program
+should return. This causes the recursive method to use more memory and adds
+some function-call overhead.
+
+The non-recursive method uses a list as an explicit stack and processes its
+commands with a while loop. It does not create many recursive function calls,
+so it used less memory and was slightly faster. The running times were still
+fairly close because both methods draw the same number of turtle lines and
+turns, and the turtle graphics take much of the total running time.

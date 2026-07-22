@@ -105,3 +105,157 @@ This file was created.
 
 ```bash
 python3 controller.py
+
+
+
+
+# Lab 4: Duck Collector
+
+## Author
+Mousa Almajdoubeh
+
+## Description
+This lab implements a Duck Collector game using Python and Pygame. The player collects ducklings, grows a body, and avoids moving off the board or into its own body. The lab also uses custom Stack and Queue classes to support depth-first search (DFS) and breadth-first search (BFS) in AI mode.
+
+## Files
+
+- `controller.py`  
+  Runs the game, handles keyboard input, and controls each game cycle. It was temporarily modified to run the game with DFS for the BFS and DFS comparison.
+
+- `game_data.py`  
+  Stores the game board, player body, food, score, movement behavior, collision detection, and BFS/DFS AI pathfinding. This file was modified.
+
+- `search_structure.py`  
+  Contains the custom `Stack` and `Queue` classes used by DFS and BFS. This file was modified.
+
+- `cell.py`  
+  Represents one cell on the game board and stores its type, position, and search information. This file was not modified.
+
+- `display.py`  
+  Draws the board, player, ducklings, score, instructions, and game-over screen. This file was not modified.
+
+- `preferences.py`  
+  Stores constants and settings used by the game, such as board size, colors, images, and timing. This file was not modified.
+
+- `answers.txt`  
+  Contains written answers and pseudocode for the lab questions. This file was created and modified.
+
+- `tests/structures_tests.py`  
+  Contains pytest tests for the custom Stack and Queue classes. This file was not modified.
+
+- `tests/pytest.ini`  
+  Contains pytest configuration and test markers. This file was not modified.
+
+- `images/`  
+  Contains the image files used by the game.
+
+## Modified Files
+
+- `game_data.py`
+- `search_structure.py`
+- `answers.txt`
+- `controller.py` was temporarily modified to compare DFS with BFS.
+
+## How to Run
+
+1. Open a terminal in the `Lab4/Lab04` folder.
+
+2. Install the required packages if needed:
+
+```bash
+python3 -m pip install pygame-ce pytest
+```
+
+3. Run the game:
+
+```bash
+python3 controller.py
+```
+
+4. Press `A` in the game window to activate AI mode.
+
+## BFS and DFS Modes
+
+To run BFS, use the default controller setup:
+
+```python
+Controller().run()
+```
+
+To run DFS with this version of the starter code, use:
+
+```python
+Controller("dfs").run()
+```
+
+## Testing the Stack and Queue
+
+Run all Stack and Queue tests:
+
+```bash
+python3 -m pytest tests/structures_tests.py -v
+```
+
+Run only the Stack tests:
+
+```bash
+python3 -m pytest -v -m stack tests/structures_tests.py
+```
+
+Run only the Queue tests:
+
+```bash
+python3 -m pytest -v -m queue tests/structures_tests.py
+```
+
+All 12 Stack and Queue tests should pass.
+
+
+
+# ENGR 221 Lab 5 – Koch Snowflake
+
+## Author
+
+Mousa Almajdoubeh
+
+## Description
+
+This lab draws a Koch snowflake using Python Turtle graphics. The program
+contains both a recursive method and a non-recursive stack-based method.
+
+The program can also compare the time and memory usage of the two approaches.
+
+## Files
+
+### snowflake.py
+
+Contains the `KochSnowflake` class and all methods used to:
+
+- Initialize the Turtle graphics window
+- Draw a Koch curve recursively
+- Draw a Koch curve using a stack
+- Draw a complete three-sided Koch snowflake
+- Compare the time and memory usage of both approaches
+
+This file was modified for the lab.
+
+### answers.txt
+
+Contains the written answers for Parts 1 and 4 of the lab.
+
+This file was created for the lab.
+
+### README.md
+
+Explains the Lab 5 files and how to run the program.
+
+This file was created for the lab.
+
+## Requirements
+
+The program requires Python and the `memory-profiler` package.
+
+Install the required package with:
+
+```bash
+python -m pip install memory-profiler

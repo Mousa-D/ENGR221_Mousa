@@ -1,6 +1,7 @@
 """ TODO
-Author: Your name here!
-Add a description here!
+Author: Mousa Almajdoubeh
+Manages the Duck Collector game board, player movement,
+food collection, and BFS or DFS pathfinding in AI mode.
 """
 
 import random
