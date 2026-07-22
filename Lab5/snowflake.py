@@ -28,11 +28,12 @@ class KochSnowflake:
         screen.bgcolor("white")
 
         # Force the canvas background to remain white on Mac
-        screen.getcanvas().configure(bg="white")
+        screen.getcanvas().configure(bg="black")
 
         t = turtle.Turtle()
         t.speed(0)
-        t.pencolor("black")
+        t.pencolor("green")    # Replace the black line with this
+        t.shape("turtle")    # Add this directly below it
         t.pensize(2)
 
         # Move without drawing to the starting location
@@ -153,7 +154,7 @@ class KochSnowflake:
             self.t.left(120)
 
             # Clear the recursive drawing before running the stack version
-        turtle.clearscreen()
+        #turtle.clearscreen()
 
     def draw_snowflake_stack(self):
         """Draw the three sides using the stack curve method."""
@@ -165,7 +166,7 @@ class KochSnowflake:
             self.t.left(120)
 
             # Clear the stack drawing after it finishes
-        turtle.clearscreen()
+        #turtle.clearscreen()
 
     ##########################
     # Compare the approaches #
@@ -212,7 +213,7 @@ class KochSnowflake:
 
 
 if __name__ == "__main__":
-    s = KochSnowflake(500, 2)
-    s.compare_snowflake()
+    s = KochSnowflake(500, 3)
+    s.draw_snowflake_recursive()
     # Keep the Turtle Graphics window open
-    #turtle.done()
+    turtle.done()
