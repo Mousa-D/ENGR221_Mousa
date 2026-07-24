@@ -1,0 +1,52 @@
+a. The NodeType values are SCHOOL, PROGAM, and FACULTY. SCHOOL represents
+the School of Engineering, PROGAM represents an academic program such as
+CompE or EE, and FACULTY represents an individual professor.
+
+b. A node knows it is a leaf when its children list is empty. This means
+the node has no child nodes below it.
+
+c. The height of a node is the number of edges in the longest path from
+that node down to a leaf. A leaf node has a height of 0.
+
+d. The depth of a node is the number of edges between that node and the
+root of the tree. The root node has a depth of 0.
+
+e. A tree can be searched by first checking the current node. If its name
+does not match the value, each child can be searched recursively. The
+search continues until the matching node is found or all nodes have been
+checked.
+
+
+PART 3: Department Meeting
+
+a. faculty_dict is a dictionary. Its keys are the professors' last names,
+and its values are Professor objects containing each professor's information.
+A particular professor can be accessed using their last name as the key,
+such as faculty_dict["Kubota"].
+
+b. program_structure is a TreeNode object. It is the root of the tree that
+represents the School of Engineering, its programs, and its faculty members.
+
+c. The pandas data frame named df stores the faculty information read from
+the faculty_list.xlsx file. Each row contains information for one professor,
+such as their name, program, title, and image information. The lambda
+function sends each row of the data frame to add_prof(), which creates a
+Professor object and adds it to faculty_dict.
+
+
+PART 4: Office Hours Now in Session
+
+a. self.faculty is a dictionary. Its keys are faculty members' last names,
+and its values are Professor objects containing their information.
+
+b. self.root is a TreeNode representing the School of Engineering. We can
+access the rest of the tree because the root stores its child nodes, and
+each child stores its own children.
+
+c. draw_tree() uses pre-order traversal. It draws the current node first,
+then recursively draws each of its children from left to right.
+
+d. In run(), each keyboard character is added to user_text. When the Return
+key is pressed, user_text is stripped of extra spaces and capitalized. It
+is then passed to the show_info() method, which looks up and displays the
+requested professor's information.

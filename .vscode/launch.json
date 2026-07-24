@@ -3,11 +3,12 @@
     "configurations": [
         {
             "name": "Run current Python file",
-            "type": "python",
+            "type": "debugpy",
             "request": "launch",
             "program": "${file}",
             "console": "integratedTerminal",
-            "cwd": "${workspaceFolder}"
+            "cwd": "${fileDirname}",
+            "justMyCode": true
         }
     ]
 }

@@ -1,5 +1,10 @@
 {
     "python.REPL.enableREPLSmartSend": false,
     "python-envs.defaultEnvManager": "ms-python.python:venv",
-    "code-runner.runInTerminal": true
+    "python.defaultInterpreterPath": "python3",
+    "python.terminal.executeInFileDir": true,
+    "code-runner.runInTerminal": true,
+    "code-runner.executorMap": {
+        "python": "cd $dir && python3 -u $fileName"
+    }
 }

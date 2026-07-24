@@ -259,3 +259,88 @@ Install the required package with:
 
 ```bash
 python -m pip install memory-profiler
+
+
+
+
+
+
+# ENGR 221 Lab 6: Engineering Faculty Tree
+
+## Description
+
+This program reads engineering faculty information from an Excel file and
+organizes it into a tree. The tree contains the School of Engineering,
+engineering programs, and the professors who belong to each program.
+
+The program displays the completed tree in a Pygame window. The user can
+also enter a professor's last name to display that professor's name, rank,
+program, and office information.
+
+## Files
+
+### `engr_faculty.py`
+
+Reads the faculty information from `faculty_list.xlsx`, creates Professor
+objects, stores them in a dictionary, and builds the faculty tree.
+
+This file was modified for Lab 6.
+
+### `tree_node.py`
+
+Defines the TreeNode class. It includes methods for adding and removing
+children, checking whether a node is a leaf, calculating depth and height,
+searching the tree, and printing the tree.
+
+This file was modified for Lab 6.
+
+### `faculty_visualizer.py`
+
+Uses Pygame to draw the faculty tree. It also contains the text box that
+allows the user to search for professors by last name.
+
+This file was modified for Lab 6.
+
+### `professor.py`
+
+Defines the Professor class and stores information such as the professor's
+name, program, rank, office, and headshot.
+
+This file was not modified.
+
+### `preferences.py`
+
+Contains settings for the display, fonts, images, colors, file paths, and
+window size.
+
+This file was not modified.
+
+### `faculty_list.xlsx`
+
+Contains the faculty information used by the program.
+
+### `headshots/`
+
+Contains the professor headshot images displayed by the visualizer.
+
+### `tests/treenode_tests.py`
+
+Contains the tests used to check the TreeNode methods.
+
+### `answers.txt`
+
+Contains the written answers for Parts 2, 3, and 4 of the lab.
+
+## Required Packages
+
+The program requires:
+
+- pandas
+- openpyxl
+- pygame
+- pytest
+
+Install them with:
+
+```bash
+python -m pip install pandas openpyxl pygame pytest
