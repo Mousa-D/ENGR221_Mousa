@@ -8,7 +8,7 @@ and organizes the professors into a tree structure.
 import pandas as pd
 
 from professor import Professor
-from faculty_visualizer import FacultyVisualizer
+from modified import FacultyVisualizer
 from tree_node import TreeNode
 from preferences import Preferences
 
